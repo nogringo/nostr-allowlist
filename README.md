@@ -26,7 +26,7 @@ The other lines date from when a single work was enough to get in. They start wi
 <hex key> <kind of work>: <title> <naddr>
 ```
 
-These keys stay on the list. Each line becomes a `reviewed` line once its key has been read again under the rules below.
+These keys stay on the list. Each line becomes a `reviewed` line once there is enough to read around its key to judge it under the rules below.
 
 The list works best next to a follow-based score: show someone who has a good score **or** who is on the list.
 
