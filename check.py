@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""Checks works.txt, removed.txt and pubkeys.txt. With --fix, sorts the first two and writes pubkeys.txt."""
+"""Checks reviews.txt, removed.txt and pubkeys.txt. With --fix, sorts the first two and writes pubkeys.txt."""
 
 import re
 import sys
 from pathlib import Path
 
-WORKS = Path(__file__).with_name("works.txt")
+REVIEWS = Path(__file__).with_name("reviews.txt")
 REMOVED = Path(__file__).with_name("removed.txt")
 PUBKEYS = Path(__file__).with_name("pubkeys.txt")
 
 KEY = r"[0-9a-f]{64}"
 ADDRESS = r"((?:naddr|nevent)1[02-9ac-hj-np-z]+)"
-WORK = re.compile(rf"{KEY} [a-z]+: \S.* {ADDRESS}")
+REVIEW = re.compile(rf"{KEY} [a-z]+: \S.* {ADDRESS}")
 REMOVAL = re.compile(
     rf"{KEY} (?:(?:spam|scam|nsfw|harassment|compromised): \S.* {ADDRESS}|illegal: (?!.*(?:naddr|nevent|note)1)\S.*)"
 )
@@ -71,7 +71,7 @@ def read(path, pattern, expected, errors):
 
 fix = "--fix" in sys.argv[1:]
 errors = []
-works = read(WORKS, WORK, "'<hex key> <kind of work>: <title> <naddr or nevent>'", errors)
+reviews = read(REVIEWS, REVIEW, "'<hex key> reviewed: <why> <naddr or nevent>'", errors)
 removed = read(
     REMOVED,
     REMOVAL,
@@ -79,12 +79,12 @@ removed = read(
     " or '<hex key> illegal: <what happened, without any address>'",
     errors,
 )
-keys = [line[:64] for line in works]
+keys = [line[:64] for line in reviews]
 for key in sorted(set(keys) & {line[:64] for line in removed}):
-    errors.append(f"works.txt: {key} was taken off the list, see removed.txt")
+    errors.append(f"reviews.txt: {key} was taken off the list, see removed.txt")
 
 if not errors:
-    for path, lines in ((WORKS, works), (REMOVED, removed), (PUBKEYS, keys)):
+    for path, lines in ((REVIEWS, reviews), (REMOVED, removed), (PUBKEYS, keys)):
         text = "".join(line + "\n" for line in lines)
         if path.read_text(encoding="utf-8") == text:
             continue
@@ -95,5 +95,5 @@ if not errors:
 elif fix:
     errors.append("nothing was written")
 
-print("\n".join(errors) or f"{len(works)} keys, no error")
+print("\n".join(errors) or f"{len(reviews)} keys, no error")
 sys.exit(bool(errors))
