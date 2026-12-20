@@ -13,7 +13,7 @@ KEY = r"[0-9a-f]{64}"
 ADDRESS = r"((?:naddr|nevent)1[02-9ac-hj-np-z]+)"
 WORK = re.compile(rf"{KEY} [a-z]+: \S.* {ADDRESS}")
 REMOVAL = re.compile(
-    rf"{KEY} (?:(?:spam|scam|nsfw|harassment): \S.* {ADDRESS}|illegal: (?!.*(?:naddr|nevent|note)1)\S.*)"
+    rf"{KEY} (?:(?:spam|scam|nsfw|harassment|compromised): \S.* {ADDRESS}|illegal: (?!.*(?:naddr|nevent|note)1)\S.*)"
 )
 
 BECH32 = "qpzry9x8gf2tvdw0s3jn54khce6mua7l"
@@ -75,7 +75,7 @@ works = read(WORKS, WORK, "'<hex key> <kind of work>: <title> <naddr or nevent>'
 removed = read(
     REMOVED,
     REMOVAL,
-    "'<hex key> <spam, scam, nsfw or harassment>: <what happened> <naddr or nevent>'"
+    "'<hex key> <spam, scam, nsfw, harassment or compromised>: <what happened> <naddr or nevent>'"
     " or '<hex key> illegal: <what happened, without any address>'",
     errors,
 )

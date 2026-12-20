@@ -8,16 +8,16 @@ Nostr public keys of people who published something real, reviewed one by one.
 
 Anyone can write on Nostr, so a public website has to decide, without reading everything, what it shows to everyone. Scores built from follows answer that well for people who already have followers. They cannot see someone who just arrived and did good work. This list is for them: it looks at the work, not at the followers.
 
-It covers the authors of specs (`kind:30817`) and themes (`kind:36767`). Other content, such as wikis and apps, can follow.
+It covers the authors of specs, themes, articles, code repositories, apps, wikis, sites, music and books.
 
 ## Use it
 
 [`pubkeys.txt`](pubkeys.txt) holds one key per line, in hex, the way it stands in an event, and nothing else. This is the file to download.
 
-[`works.txt`](works.txt) is for humans. It holds the same keys in the same order, each with the work that earned it its place and the address of that work:
+[`works.txt`](works.txt) is for humans. It holds the same keys in the same order, each with the work that earned it its place and the address of that work. The kind of work is `spec`, `theme`, `article`, `repo`, `app`, `wiki`, `site`, `music` or `book`:
 
 ```
-<hex key> <spec or theme>: <title> <naddr>
+<hex key> <kind of work>: <title> <naddr>
 ```
 
 The list works best next to a follow-based score: show someone who has a good score **or** who is on the list.
@@ -48,10 +48,11 @@ Work gets a key on the list, behavior takes it off. People use this list as a fi
 - **Illegal content:** sexual abuse of minors, threats, other people's private data.
 - **Unmarked NSFW:** NSFW content posted without a content warning.
 - **Harassment:** going after someone again and again. A single insult is not enough.
+- **Compromised key:** someone else got hold of the private key. The owner can come back with a new key.
 
 Something the key signed has to show it. Opinions and swearing do not count.
 
-[`removed.txt`](removed.txt) holds the keys that were taken off, each with the reason (`spam`, `scam`, `nsfw` or `harassment`) and the address of what shows it:
+[`removed.txt`](removed.txt) holds the keys that were taken off, each with the reason (`spam`, `scam`, `nsfw`, `harassment` or `compromised`) and the address of what shows it:
 
 ```
 <hex key> <reason>: <what happened> <nevent>
