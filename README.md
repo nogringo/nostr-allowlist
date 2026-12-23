@@ -61,10 +61,11 @@ People use this list as a filter, so they have to be able to trust it. Any of th
 - **Unmarked NSFW:** NSFW content posted without a content warning.
 - **Harassment:** going after someone again and again. A single insult is not enough.
 - **Compromised key:** someone else got hold of the private key. The owner can come back with a new key.
+- **Opt-out:** the profile asks not to be copied, reused or bridged. This is a wish to respect, not a fault.
 
 Something the key signed has to show it. Opinions and swearing do not count.
 
-[`removed.txt`](removed.txt) holds the keys that were taken off, each with the reason (`spam`, `scam`, `nsfw`, `harassment` or `compromised`) and the address of what shows it:
+[`removed.txt`](removed.txt) holds the keys that were taken off, each with the reason (`spam`, `scam`, `nsfw`, `harassment`, `compromised` or `opt-out`) and the address of what shows it:
 
 ```
 <hex key> <reason>: <what happened> <nevent>

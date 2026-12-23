@@ -13,7 +13,8 @@ KEY = r"[0-9a-f]{64}"
 ADDRESS = r"((?:naddr|nevent)1[02-9ac-hj-np-z]+)"
 REVIEW = re.compile(rf"{KEY} [a-z]+: \S.* {ADDRESS}")
 REMOVAL = re.compile(
-    rf"{KEY} (?:(?:spam|scam|nsfw|harassment|compromised): \S.* {ADDRESS}|illegal: (?!.*(?:naddr|nevent|note)1)\S.*)"
+    rf"{KEY} (?:(?:spam|scam|nsfw|harassment|compromised|opt-out): \S.* {ADDRESS}"
+    r"|illegal: (?!.*(?:naddr|nevent|note)1)\S.*)"
 )
 
 BECH32 = "qpzry9x8gf2tvdw0s3jn54khce6mua7l"
@@ -75,7 +76,7 @@ reviews = read(REVIEWS, REVIEW, "'<hex key> reviewed: <why> <naddr or nevent>'",
 removed = read(
     REMOVED,
     REMOVAL,
-    "'<hex key> <spam, scam, nsfw, harassment or compromised>: <what happened> <naddr or nevent>'"
+    "'<hex key> <spam, scam, nsfw, harassment, compromised or opt-out>: <what happened> <naddr or nevent>'"
     " or '<hex key> illegal: <what happened, without any address>'",
     errors,
 )
