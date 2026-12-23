@@ -1,0 +1,11 @@
+Keys are free on Nostr. So a report is worth nothing on its own, and a follower count tells you how many keys follow someone, not how many people.
+
+Give value to the keys, and both start to mean something. That's what nostr-allowlist does: almost 19,000 keys, each one there because of how it behaves, not who follows it. It's a text file, CC0, ready to use.
+
+I already use it to decide who can go live through my streaming server, because I don't want it to broadcast illegal content.
+
+I wrote an article about what's in it, what you can build with it, and what it doesn't do:
+
+nostr:naddr1qqgyzampvdjny4mv2dxrwdjg89snjqg4waehxw309aex2mrp0yhxg6t5w3hjuur4vgq3vamnwvaz7tmjv4kxz7fwwpexjmtpdshxuet5qgsty2cxkpgl653jje4fx39xxnv4ds7uxwnltmxu4k0dz8wugys20usrqsqqqa28mwmsem
+
+If you know someone good who isn't on the list, reply with their npub and I'll have them read.
