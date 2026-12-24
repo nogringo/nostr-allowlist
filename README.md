@@ -32,6 +32,16 @@ The list works best next to a follow-based score: show someone who has a good sc
 
 A key on the list can still publish a test or an image you do not want. The list says who, not what: keep an eye on your front page.
 
+## Used by
+
+- **[On Air](https://onair.uid.ovh)**, live streaming: only keys on the list can go live. Anyone can watch.
+- **[Agate](https://agate.uid.ovh)**, a website and a relay built around the list: search for people, and read only the reports signed by people on it.
+- **[Open Specs](https://openspecs.uid.ovh)**, a place to publish technical specifications: the home page, the feeds and search engines only get what people on the list wrote. Everything else can still be read and searched, marked "not verified".
+- **[iolite](https://github.com/nogringo/iolite)**, private messages: message requests from people on the list come first, and say so.
+- **[nostr-mail-server](https://github.com/nogringo/nostr-mail-server)**, email for Nostr keys: an admin can let everyone on the list send mail without an invitation.
+
+So far, all of these are my own projects. If you use the list somewhere else, open an issue and I will add yours here.
+
 ## What gets a key on the list
 
 A review reads everything public around a key: its profile, its notes and replies, its articles, themes, code and other works, the reports it sent and the reports it received. The key gets in when all of this shows someone who takes part in good faith.
