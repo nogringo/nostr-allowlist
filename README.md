@@ -83,7 +83,9 @@ A report against a key on the list is a reason to read it again.
 
 ## Add or contest a key
 
-Read the key as described above, add one `reviewed` line to `reviews.txt`, then run this, which checks that the address names the key as its author, puts the line in order and writes `pubkeys.txt`:
+To have a key read, yours or someone else's, open an issue with its npub. Nothing else is needed. If there is too little to read yet, the key stays unknown and can be read again later.
+
+To add a key yourself, read it as described above, add one `reviewed` line to `reviews.txt`, then run this, which checks that the address names the key as its author, puts the line in order and writes `pubkeys.txt`:
 
 ```sh
 python3 check.py --fix
