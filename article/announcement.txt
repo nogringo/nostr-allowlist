@@ -1,6 +1,6 @@
 Keys are free on Nostr. So a report is worth nothing on its own, and a follower count tells you how many keys follow someone, not how many people.
 
-Give value to the keys, and both start to mean something. That's what nostr-allowlist does: almost 19,000 keys, each one there because of how it behaves, not who follows it. It's a text file, CC0, ready to use.
+Give value to the keys, and both start to mean something. That's what nostr-allowlist does: 14,500 keys, each one there because of how it behaves, not who follows it. It's a text file, CC0, ready to use.
 
 I already use it to decide who can go live through my streaming server, because I don't want it to broadcast illegal content.
 

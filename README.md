@@ -28,6 +28,8 @@ The other lines date from when a single work was enough to get in. They start wi
 
 These keys stay on the list. Each line becomes a `reviewed` line once there is enough to read around its key to judge it under the rules below.
 
+[`bridged.txt`](bridged.txt) holds accounts from other networks, mostly Mastodon, that a bridge copies to Nostr. They are read under the same rules, and written the same way as in `reviews.txt`, but **they are not on the list**: the bridge holds their keys, not the people, and most of them never chose to be on Nostr. Nearly all of these keys belong to one bridge, [Mostr](https://mostr.pub). If your app shows bridged posts, add this file to the list: the key is the first 64 characters of each line. Leave it out when you count people, or when a key gives a right.
+
 The list works best next to a follow-based score: show someone who has a good score **or** who is on the list.
 
 A key on the list can still publish a test or an image you do not want. The list says who, not what: keep an eye on your front page.
@@ -52,6 +54,8 @@ A review reads everything public around a key: its profile, its notes and replie
 - **Too little to read means unknown.** The key is not refused, it can be read again later.
 
 Being on the list does not say that the person is right, or that there is a person at all: an agent, or a mirror that says what it copies, is read like anyone else. It brings no one else in either.
+
+What decides between `reviews.txt` and `bridged.txt` is who holds the key. Someone who copies their own Mastodon posts to Nostr with their own key is on the list.
 
 These do not count as works:
 
@@ -83,7 +87,7 @@ Something the key signed has to show it. Opinions and swearing do not count.
 
 Illegal content is described but never linked: `<hex key> illegal: <what happened>`.
 
-This file keeps a removed key from being added again by mistake. It is not a blocklist: it only knows keys that were once on the list.
+This file keeps a removed key from being added again by mistake. It is not a blocklist: it only knows keys that were once on the list or in `bridged.txt`.
 
 ## How it is kept
 
@@ -101,9 +105,9 @@ To add a key yourself, read it as described above, add one `reviewed` line to `r
 python3 check.py --fix
 ```
 
-Then open a pull request with both files.
+Then open a pull request with both files. A bridged account goes in `bridged.txt` instead, with the same kind of line.
 
-To contest a key, open an issue with the event that is the problem. To take it off, a human moves its line from `reviews.txt` to `removed.txt`, with the reason, and runs the same command.
+To contest a key, open an issue with the event that is the problem. To take it off, a human moves its line from `reviews.txt` or `bridged.txt` to `removed.txt`, with the reason, and runs the same command.
 
 ## License
 

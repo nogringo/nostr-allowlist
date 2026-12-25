@@ -1,4 +1,4 @@
-# A list of almost 19,000 Nostr keys that take part in good faith
+# A list of 14,500 Nostr keys that take part in good faith
 
 This summer, someone got their own relay running, set up a NIP-05 address, and asked Nostr what else they could self host. As far as I can tell, nobody follows them. A site that filters by follows would never show their question.
 
@@ -50,7 +50,7 @@ My plan is to plug the list into every service I run. **[Open Specs](https://ope
 
 Keys are free on Nostr, so anyone can make a thousand of them. By default, you can't know how many people follow someone, how many likes a post really got, or how many people use a relay. You only know how many keys say so.
 
-Count only the keys on the list, and these numbers start to mean something. For example, about 15,700 listed keys publish a relay list, and about 6,000 of them name `relay.ditto.pub`. Nobody can move that number by generating keys overnight.
+Count only the keys on the list, and these numbers start to mean something. For example, about 11,400 listed keys publish a relay list, and about 5,700 of them name `relay.primal.net`. Nobody can move that number by generating keys overnight.
 
 It works for followers, likes, zaps, relays, or anything else you count.
 
@@ -66,7 +66,7 @@ It works for followers, likes, zaps, relays, or anything else you count.
 - **An AI does the reading.** It reads the profile, posts, replies and other public work around a key. The doubtful cases wait for me, and only a human can take a key off. It will get some wrong, which is why every line links to something you can check.
 - **It says who, not what.** A listed key can still post something you don't want on your front page.
 - **It is slow to let newcomers in.** Spotting them is easy. Knowing whether they belong on the list is hard, because a handful of posts rarely shows how someone behaves. Until there is more to read, their key stays unknown, and it can be read again later.
-- **It isn't only native accounts.** More than a quarter of the keys are bridged from other networks. They are read under the same rules.
+- **It keeps bridged accounts apart.** About 5,450 accounts copied from Mastodon and other networks are read under the same rules, but they have their own file, `bridged.txt`. Bridges hold their keys, almost always the same one, so you can show their posts without counting them as people on the list.
 
 ## Help me find who's missing
 

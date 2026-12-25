@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Checks reviews.txt, removed.txt and pubkeys.txt. With --fix, sorts the first two and writes pubkeys.txt."""
+"""Checks reviews.txt, bridged.txt, removed.txt and pubkeys.txt. With --fix, sorts the first three and writes pubkeys.txt."""
 
 import re
 import sys
 from pathlib import Path
 
 REVIEWS = Path(__file__).with_name("reviews.txt")
+BRIDGED = Path(__file__).with_name("bridged.txt")
 REMOVED = Path(__file__).with_name("removed.txt")
 PUBKEYS = Path(__file__).with_name("pubkeys.txt")
 
@@ -72,7 +73,9 @@ def read(path, pattern, expected, errors):
 
 fix = "--fix" in sys.argv[1:]
 errors = []
-reviews = read(REVIEWS, REVIEW, "'<hex key> reviewed: <why> <naddr or nevent>'", errors)
+reviews, bridged = (
+    read(path, REVIEW, "'<hex key> reviewed: <why> <naddr or nevent>'", errors) for path in (REVIEWS, BRIDGED)
+)
 removed = read(
     REMOVED,
     REMOVAL,
@@ -81,11 +84,16 @@ removed = read(
     errors,
 )
 keys = [line[:64] for line in reviews]
-for key in sorted(set(keys) & {line[:64] for line in removed}):
-    errors.append(f"reviews.txt: {key} was taken off the list, see removed.txt")
+bridged_keys = {line[:64] for line in bridged}
+removed_keys = {line[:64] for line in removed}
+for path, found in ((REVIEWS, set(keys)), (BRIDGED, bridged_keys)):
+    for key in sorted(found & removed_keys):
+        errors.append(f"{path.name}: {key} was taken off the list, see removed.txt")
+for key in sorted(set(keys) & bridged_keys):
+    errors.append(f"reviews.txt: {key} is also in bridged.txt, keep only one")
 
 if not errors:
-    for path, lines in ((REVIEWS, reviews), (REMOVED, removed), (PUBKEYS, keys)):
+    for path, lines in ((REVIEWS, reviews), (BRIDGED, bridged), (REMOVED, removed), (PUBKEYS, keys)):
         text = "".join(line + "\n" for line in lines)
         if path.read_text(encoding="utf-8") == text:
             continue
@@ -96,5 +104,5 @@ if not errors:
 elif fix:
     errors.append("nothing was written")
 
-print("\n".join(errors) or f"{len(reviews)} keys, no error")
+print("\n".join(errors) or f"{len(reviews)} keys, {len(bridged)} bridged, no error")
 sys.exit(bool(errors))
