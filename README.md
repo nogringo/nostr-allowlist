@@ -14,6 +14,8 @@ Nobody has to publish anything special to get in. A spec, a theme or a repositor
 
 [`pubkeys.txt`](pubkeys.txt) holds one key per line, in hex, the way it stands in an event, and nothing else. This is the file to download.
 
+To check an npub, paste it in the search box of [Agate](https://agate.uid.ovh): these files only hold hex keys.
+
 [`reviews.txt`](reviews.txt) is for humans. It holds the same keys in the same order, each with the reason it is there and the address of an event it signed that shows it:
 
 ```
