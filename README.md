@@ -81,6 +81,8 @@ People use this list as a filter, so they have to be able to trust it. Any of th
 
 Something the key signed has to show it. Opinions and swearing do not count.
 
+A key whose owner asked every relay to erase it (NIP-62), and signed nothing since, is taken off.
+
 [`removed.txt`](removed.txt) holds the keys that were taken off, each with the reason (`spam`, `scam`, `nsfw`, `harassment`, `compromised` or `opt-out`) and the address of what shows it:
 
 ```
